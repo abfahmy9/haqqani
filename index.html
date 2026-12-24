@@ -21,6 +21,45 @@
     .slide-fade { animation: fadeIn 0.6s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
 
+    /* 3D Around Carousel Animation for Helicopters */
+    .heli-carousel-scene {
+      perspective: 1100px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .heli-carousel-ring {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .heli-card-3d {
+      position: absolute;
+      width: 260px;
+      height: 170px;
+      left: 0;
+      top: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #d4af37;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      backface-visibility: visible;
+      background: #022c22;
+    }
+    .heli-card-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 640px) {
+      .heli-carousel-scene { height: 240px; }
+      .heli-carousel-ring, .heli-card-3d { width: 200px; height: 135px; }
+    }
+
     @media print {
       body * { visibility: hidden; }
       #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
@@ -44,6 +83,8 @@
     <input type="hidden" name="প্যাকেজ_বা_রুট" id="ef_detail">
     <input type="hidden" name="তারিখ" id="ef_date">
     <input type="hidden" name="যাত্রী_সংখ্যা" id="ef_passengers">
+    <input type="hidden" name="মোট_টাকা" id="ef_total">
+    <input type="hidden" name="পরিশোধিত_টাকা" id="ef_paid">
     <input type="hidden" name="পেমেন্ট_মাধ্যম" id="ef_payment">
     <input type="hidden" name="ট্রানজেকশন_আইডি" id="ef_trx">
     <input type="hidden" name="ম্যাপ_লিংক" id="ef_map">
@@ -131,27 +172,33 @@
     </div>
   </section>
 
-  <!-- হেলিকপ্টার সার্ভিস সেকশন -->
+  <!-- হেলিকপ্টার সার্ভিস সেকশন (3D Around Animation Slider সহ) -->
   <section id="helicopter" class="bg-emerald-deep text-white py-14">
     <div class="max-w-7xl mx-auto px-4">
       <div class="text-center mb-8">
         <span class="text-[#d4af37] font-semibold text-sm uppercase tracking-wider">দ্রুত ও নিরাপদ আকাশপথ</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">হেলিকপ্টার চার্টার সার্ভিস</h2>
         <div class="w-24 h-1 bg-[#d4af37] mx-auto mt-3 rounded-full"></div>
-        <p class="text-emerald-100 mt-3 max-w-2xl mx-auto text-sm sm:text-base">দেশের যেকোনো প্রান্তে জরুরি যাতায়াত, বিবাহ অনুষ্ঠান, এয়ার অ্যাম্বুলেন্স কিংবা ভিআইপি সফরের জন্য আমাদের হেলিকপ্টার সার্ভিস।</p>
+        <p class="text-emerald-100 mt-3 max-w-2xl mx-auto text-sm sm:text-base">বাংলাদেশে চলমান জনপ্রিয় ভিআইপি হেলিকপ্টারসমূহ দিয়ে দেশের যেকোনো প্রান্তে জরুরি যাতায়াত, বিবাহ ও এয়ার অ্যাম্বুলেন্স সেবা।</p>
       </div>
 
-      <div class="relative w-full h-[220px] sm:h-[320px] rounded-2xl overflow-hidden shadow-2xl mb-10 border-2 border-[#d4af37]/60">
-        <div id="heliImgSlider" class="w-full h-full relative"></div>
-        <button onclick="moveHeliImgSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-[#d4af37] text-white hover:text-[#022c22] transition flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button onclick="moveHeliImgSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-[#d4af37] text-white hover:text-[#022c22] transition flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <div id="heliImgDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-2"></div>
+      <!-- 3D এরাউন্ড অ্যানিমেশন হেলিকপ্টার স্লাইডার -->
+      <div class="relative mb-12" onmouseenter="pauseHeliRotate=true" onmouseleave="pauseHeliRotate=false">
+        <div class="heli-carousel-scene">
+          <div id="heliCarouselRing" class="heli-carousel-ring"></div>
+        </div>
+        <div class="flex justify-center items-center gap-4 mt-3">
+          <button onclick="rotateHeliCarousel(-1)" class="w-10 h-10 rounded-full bg-[#d4af37] text-[#022c22] hover:bg-yellow-500 transition flex items-center justify-center font-bold shadow cursor-pointer" aria-label="Previous Helicopter">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <span id="heliActiveCaption" class="text-sm sm:text-base font-bold text-[#d4af37] min-w-[200px] text-center">Bell 407 ভিআইপি হেলিকপ্টার</span>
+          <button onclick="rotateHeliCarousel(1)" class="w-10 h-10 rounded-full bg-[#d4af37] text-[#022c22] hover:bg-yellow-500 transition flex items-center justify-center font-bold shadow cursor-pointer" aria-label="Next Helicopter">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
       </div>
 
+      <!-- রুট তালিকা (মূল্য ছাড়া) -->
       <div id="heliRoutesContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
@@ -200,7 +247,7 @@
           </div>
           <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">প্যাকেজ বা রুট নির্বাচন *</label>
-            <select id="serviceDetail" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#064e3b] outline-none bg-white"></select>
+            <select id="serviceDetail" onchange="calculateTotalAmount()" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#064e3b] outline-none bg-white"></select>
           </div>
           <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">সম্ভাব্য তারিখ *</label>
@@ -208,7 +255,7 @@
           </div>
           <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">যাত্রী সংখ্যা *</label>
-            <input type="number" id="passengers" min="1" value="1" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#064e3b] outline-none">
+            <input type="number" id="passengers" oninput="calculateTotalAmount()" min="1" value="1" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#064e3b] outline-none">
           </div>
         </div>
 
@@ -231,9 +278,15 @@
           </div>
         </div>
 
-        <!-- পেমেন্ট অপশন (বিকাশ, ব্যাংক, বাংলা কিউআর) -->
+        <!-- পেমেন্ট অপশন ও টাকার পরিমাণ হিসাব -->
         <div class="bg-amber-50/70 p-4 sm:p-5 rounded-xl border border-[#d4af37]/60 space-y-4">
-          <h3 class="font-bold text-[#064e3b] text-base"><i class="fa-solid fa-credit-card text-[#d4af37] mr-2"></i>পেমেন্ট মাধ্যম নির্বাচন করুন</h3>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d4af37]/40 pb-3">
+            <h3 class="font-bold text-[#064e3b] text-base"><i class="fa-solid fa-credit-card text-[#d4af37] mr-2"></i>পেমেন্ট মাধ্যম ও টাকার পরিমাণ</h3>
+            <div class="bg-[#064e3b] text-[#d4af37] px-4 py-1.5 rounded-lg text-sm font-bold shadow">
+              মোট প্রদেয়: <span id="calculatedTotalText">৳0</span>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label class="flex items-center gap-2 bg-white border-2 border-gray-200 rounded-lg p-3 cursor-pointer hover:border-[#064e3b] transition">
               <input type="radio" name="paymentMethod" value="বিকাশ (bKash)" checked onchange="updatePaymentInfo()" class="accent-[#064e3b]">
@@ -248,18 +301,25 @@
               <span class="font-bold text-sm text-[#064e3b]"><i class="fa-solid fa-qrcode mr-1"></i> বাংলা কিউআর</span>
             </label>
           </div>
+
           <div id="paymentDetailsBox" class="bg-white p-3.5 rounded-lg border border-amber-200 text-sm text-gray-700"></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">পরিশোধিত / অগ্রিম টাকা (৳)</label>
+              <input type="number" id="paidAmount" min="0" value="0" placeholder="যেমন: 20000" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#064e3b]">
+            </div>
             <div>
               <label class="block text-xs font-semibold text-gray-700 mb-1">পেমেন্ট স্ট্যাটাস</label>
               <select id="paymentStatusInput" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-                <option value="পেমেন্ট পেন্ডিং (আলোচনা সাপেক্ষে)">পেমেন্ট পেন্ডিং (বুকিংয়ের পর পরিশোধ করবো)</option>
-                <option value="অগ্রিম পেমেন্ট সম্পন্ন">অগ্রিম পেমেন্ট সম্পন্ন করেছি</option>
+                <option value="পেমেন্ট পেন্ডিং (আলোচনা সাপেক্ষে)">পেমেন্ট পেন্ডিং (বুকিংয়ের পর পরিশোধ)</option>
+                <option value="অগ্রিম পেমেন্ট সম্পন্ন">অগ্রিম পেমেন্ট সম্পন্ন</option>
+                <option value="সম্পূর্ণ পেমেন্ট সম্পন্ন">সম্পূর্ণ পেমেন্ট সম্পন্ন</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">ট্রানজেকশন আইডি / রেফারেন্স (যদি পেমেন্ট করে থাকেন)</label>
-              <input type="text" id="trxId" placeholder="TrxID বা ব্যাংক রেফারেন্স লিখুন" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#064e3b]">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">ট্রানজেকশন আইডি / রেফারেন্স</label>
+              <input type="text" id="trxId" placeholder="TrxID বা ব্যাংক রেফারেন্স" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#064e3b]">
             </div>
           </div>
         </div>
@@ -333,12 +393,13 @@
         </div>
       </div>
 
-      <table class="w-full text-sm border-collapse mb-5">
+      <table class="w-full text-sm border-collapse mb-4">
         <thead>
           <tr class="bg-[#064e3b] text-white">
             <th class="p-2.5 text-left rounded-tl-lg">বিবরণ</th>
             <th class="p-2.5 text-center">তারিখ</th>
-            <th class="p-2.5 text-right rounded-tr-lg">যাত্রী</th>
+            <th class="p-2.5 text-center">যাত্রী</th>
+            <th class="p-2.5 text-right rounded-tr-lg">মোট টাকা</th>
           </tr>
         </thead>
         <tbody>
@@ -348,10 +409,19 @@
               <span class="text-gray-600" id="invServiceDetail"></span>
             </td>
             <td class="p-3 text-center" id="invTravelDate"></td>
-            <td class="p-3 text-right font-bold" id="invPassengers"></td>
+            <td class="p-3 text-center font-bold" id="invPassengers"></td>
+            <td class="p-3 text-right font-bold text-[#064e3b]" id="invTotalAmount"></td>
           </tr>
         </tbody>
       </table>
+
+      <div class="flex justify-end mb-5">
+        <div class="w-full sm:w-64 bg-amber-50/70 border border-[#d4af37]/50 rounded-lg p-3 text-sm space-y-1">
+          <div class="flex justify-between"><span>মোট প্রদেয়:</span><strong id="invSummaryTotal"></strong></div>
+          <div class="flex justify-between text-emerald-700"><span>পরিশোধিত/অগ্রিম:</span><strong id="invSummaryPaid"></strong></div>
+          <div class="flex justify-between border-t pt-1 text-red-700"><span>বকেয়া:</span><strong id="invSummaryDue"></strong></div>
+        </div>
+      </div>
 
       <div id="invMapRow" class="hidden text-xs bg-emerald-50 border border-emerald-200 p-3 rounded-lg mb-4">
         <strong>হেলিকপ্টার রুট ম্যাপ লিংক:</strong> <a id="invMapLink" href="#" target="_blank" class="text-blue-700 underline break-all"></a>
@@ -492,9 +562,9 @@
     };
 
     const DEFAULT_PACKAGES = [
-      { id: 'p1', category: 'ওমরাহ', title: 'স্পেশাল ওমরাহ প্যাকেজ (১৪ দিন)', price: '৳১,৫৫,০০০', desc: 'মক্কা ও মদিনায় ৩ স্টার হোটেল, সরাসরি ফ্লাইট, ভিসা ও জিয়ারাহ সহ।' },
-      { id: 'p2', category: 'ওমরাহ', title: 'ভিআইপি ওমরাহ প্যাকেজ (১০ দিন)', price: '৳২,২০,০০০', desc: 'হারাম শরীফের একদম পাশে ৫ স্টার হোটেল, বুফে নাস্তা ও বিশেষ গাইড।' },
-      { id: 'p3', category: 'হজ্জ', title: 'সাধারণ হজ্জ প্যাকেজ', price: '৳৬,৫০,০০০', desc: 'সরকারি ও বেসরকারি নিয়ম অনুযায়ী অভিজ্ঞ মুয়াল্লিম ও সম্পূর্ণ সেবা।' },
+      { id: 'p1', category: 'ওমরাহ', title: 'স্পেশাল ওমরাহ প্যাকেজ (১৪ দিন)', price: '৳১,৪৫,০০০', desc: 'মক্কা ও মদিনায় ৩ স্টার হোটেল, সরাসরি ফ্লাইট, ভিসা ও জিয়ারাহ সহ।' },
+      { id: 'p2', category: 'ওমরাহ', title: 'ভিআইপি ওমরাহ প্যাকেজ (১০ দিন)', price: '৳১,৯৫,০০০', desc: 'হারাম শরীফের একদম পাশে ৫ স্টার হোটেল, বুফে নাস্তা ও বিশেষ গাইড।' },
+      { id: 'p3', category: 'হজ্জ', title: 'সাধারণ হজ্জ প্যাকেজ', price: '৳৫,২০,০০০', desc: 'সরকারি ও বেসরকারি নিয়ম অনুযায়ী অভিজ্ঞ মুয়াল্লিম ও সম্পূর্ণ সেবা।' },
       { id: 'p4', category: 'হজ্জ', title: 'ভিআইপি হজ্জ প্যাকেজ', price: '৳৭,৫০,০০০', desc: '৫ স্টার হোটেল, মিনা-আরাফায় এসি তাঁবু ও সার্বক্ষণিক চিকিৎসা সহায়তা।' }
     ];
 
@@ -520,17 +590,35 @@
       { img: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=80', caption: 'সুকুনময় ও নিরাপদ ওমরাহ ও হজ্জ ব্যবস্থাপনা' }
     ];
 
-    const HELI_SLIDES = [
-      { img: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80', caption: 'আধুনিক ও নিরাপদ ভিআইপি হেলিকপ্টার' },
-      { img: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80', caption: 'যেকোনো জরুরি মুহূর্তে দ্রুততম আকাশপথের সেবা' }
+    // বাংলাদেশে চলমান জনপ্রিয় হেলিকপ্টারসমূহ (3D Around Slider)
+    const HELI_3D_SLIDES = [
+      { img: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80', caption: 'Bell 407 ভিআইপি হেলিকপ্টার' },
+      { img: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80', caption: 'Airbus H130 / EC130 চার্টার' },
+      { img: 'https://images.unsplash.com/photo-1563694983011-6f4d90358083?auto=format&fit=crop&w=800&q=80', caption: 'Robinson R66 এক্সিকিউটিভ' },
+      { img: 'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80', caption: 'AgustaWestland AW109 ভিআইপি' },
+      { img: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=800&q=80', caption: 'এয়ার অ্যাম্বুলেন্স ও জরুরি সেবা' }
     ];
 
-    let heroIdx = 0, hajjImgIdx = 0, heliImgIdx = 0;
+    let heroIdx = 0, hajjImgIdx = 0;
+    let heliAngleIdx = 0, pauseHeliRotate = false;
 
     function getSettings() { return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem('htc_settings')) || {}); }
     function getPackages() { return JSON.parse(localStorage.getItem('htc_packages')) || DEFAULT_PACKAGES; }
     function getRoutes() { return JSON.parse(localStorage.getItem('htc_routes')) || DEFAULT_ROUTES; }
     function getOrders() { return JSON.parse(localStorage.getItem('htc_orders')) || []; }
+
+    // বাংলা বা ইংরেজি সংখ্যা থেকে সংখ্যাসূচক মান বের করা
+    function parsePriceNumber(priceStr) {
+      if (!priceStr) return 0;
+      const bnDigits = '০১২৩৪৫৬৭৮৯';
+      const enStr = priceStr.toString().replace(/[০-৯]/g, d => bnDigits.indexOf(d)).replace(/[^\d]/g, '');
+      return parseInt(enStr, 10) || 0;
+    }
+
+    function formatTaka(num) {
+      if (!num || num <= 0) return 'আলোচনা সাপেক্ষে';
+      return '৳' + num.toLocaleString('en-IN');
+    }
 
     function applySettingsToUI() {
       const s = getSettings();
@@ -588,16 +676,34 @@
     }
     function moveHajjImgSlide(d) { hajjImgIdx = (hajjImgIdx + d + HAJJ_SLIDES.length) % HAJJ_SLIDES.length; renderHajjImg(); }
 
-    function renderHeliImg() {
-      const s = HELI_SLIDES[heliImgIdx];
-      document.getElementById('heliImgSlider').innerHTML = `
-        <div class="slide-fade w-full h-full relative">
-          <img src="${s.img}" class="w-full h-full object-cover">
-          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white font-semibold text-sm sm:text-base">${s.caption}</div>
-        </div>`;
-      document.getElementById('heliImgDots').innerHTML = HELI_SLIDES.map((_, i) => `<button onclick="heliImgIdx=${i};renderHeliImg()" class="w-2.5 h-2.5 rounded-full cursor-pointer ${i===heliImgIdx?'bg-[#d4af37]':'bg-white/60'}"></button>`).join('');
+    // 3D Around Helicopter Carousel
+    function initHeli3DCarousel() {
+      const ring = document.getElementById('heliCarouselRing');
+      const count = HELI_3D_SLIDES.length;
+      const angleStep = 360 / count;
+      const radius = window.innerWidth < 640 ? 190 : 280;
+      ring.innerHTML = HELI_3D_SLIDES.map((s, i) => `
+        <div class="heli-card-3d" style="transform: rotateY(${i * angleStep}deg) translateZ(${radius}px);">
+          <img src="${s.img}" alt="${s.caption}">
+          <div class="absolute bottom-0 inset-x-0 bg-black/70 text-[#d4af37] text-xs font-bold py-1.5 px-2 text-center">${s.caption}</div>
+        </div>
+      `).join('');
+      updateHeli3DRotation();
     }
-    function moveHeliImgSlide(d) { heliImgIdx = (heliImgIdx + d + HELI_SLIDES.length) % HELI_SLIDES.length; renderHeliImg(); }
+
+    function updateHeli3DRotation() {
+      const ring = document.getElementById('heliCarouselRing');
+      const count = HELI_3D_SLIDES.length;
+      const angleStep = 360 / count;
+      ring.style.transform = `rotateY(${-heliAngleIdx * angleStep}deg)`;
+      const activeIdx = ((heliAngleIdx % count) + count) % count;
+      document.getElementById('heliActiveCaption').textContent = HELI_3D_SLIDES[activeIdx].caption;
+    }
+
+    function rotateHeliCarousel(dir) {
+      heliAngleIdx += dir;
+      updateHeli3DRotation();
+    }
 
     function renderPackages() {
       const pkgs = getPackages();
@@ -638,6 +744,23 @@
       let opts = type === 'হেলিকপ্টার চার্টার' ? getRoutes() : getPackages().filter(p => p.category === type).map(p => p.title);
       sel.innerHTML = opts.map(o => `<option value="${o}">${o}</option>`).join('');
       if (preselect) sel.value = preselect;
+      calculateTotalAmount();
+    }
+
+    function calculateTotalAmount() {
+      const type = document.getElementById('serviceType').value;
+      const detail = document.getElementById('serviceDetail').value;
+      const pax = parseInt(document.getElementById('passengers').value, 10) || 1;
+      const box = document.getElementById('calculatedTotalText');
+      if (type === 'হেলিকপ্টার চার্টার') {
+        box.textContent = 'আলোচনা সাপেক্ষে';
+        return 0;
+      }
+      const pkg = getPackages().find(p => p.title === detail && p.category === type);
+      const unitPrice = pkg ? parsePriceNumber(pkg.price) : 0;
+      const total = unitPrice * pax;
+      box.textContent = formatTaka(total);
+      return total;
     }
 
     function selectBooking(type, detail) {
@@ -648,6 +771,10 @@
 
     function showInvoice(order) {
       const s = getSettings();
+      const totalNum = order.totalAmount || 0;
+      const paidNum = order.paidAmount || 0;
+      const dueNum = totalNum > 0 ? Math.max(totalNum - paidNum, 0) : 0;
+
       document.getElementById('invAddress').textContent = s.address;
       document.getElementById('invPhone').textContent = s.phone;
       document.getElementById('invEmail').textContent = s.email;
@@ -663,6 +790,10 @@
       document.getElementById('invServiceDetail').textContent = order.detail;
       document.getElementById('invTravelDate').textContent = order.travelDate;
       document.getElementById('invPassengers').textContent = order.passengers + ' জন';
+      document.getElementById('invTotalAmount').textContent = totalNum > 0 ? formatTaka(totalNum) : 'আলোচনা সাপেক্ষে';
+      document.getElementById('invSummaryTotal').textContent = totalNum > 0 ? formatTaka(totalNum) : 'আলোচনা সাপেক্ষে';
+      document.getElementById('invSummaryPaid').textContent = '৳' + paidNum.toLocaleString('en-IN');
+      document.getElementById('invSummaryDue').textContent = totalNum > 0 ? formatTaka(dueNum) : 'আলোচনা সাপেক্ষে';
       document.getElementById('invNote').textContent = order.note;
 
       const mapRow = document.getElementById('invMapRow');
@@ -677,7 +808,7 @@
 
       const cleanPhone = s.phone.replace(/\D/g, '');
       const waPhone = cleanPhone.startsWith('88') ? cleanPhone : '88' + cleanPhone;
-      const waMsg = `আসসালামু আলাইকুম, আমি হাক্কানী ট্রাভেল্স সেন্টারে বুকিং দিয়েছি।\n\nঅর্ডার আইডি: ${order.id}\nনাম: ${order.name}\nমোবাইল: ${order.phone}\nসার্ভিস: ${order.serviceType}\nপ্যাকেজ/রুট: ${order.detail}\nতারিখ: ${order.travelDate}\nযাত্রী: ${order.passengers} জন\nপেমেন্ট: ${order.paymentMethod} (${order.trxId})\nম্যাপ লিংক: ${order.mapLink || 'দেওয়া হয়নি'}\nনোট: ${order.note}`;
+      const waMsg = `আসসালামু আলাইকুম, আমি হাক্কানী ট্রাভেল্স সেন্টারে বুকিং দিয়েছি।\n\nঅর্ডার আইডি: ${order.id}\nনাম: ${order.name}\nমোবাইল: ${order.phone}\nসার্ভিস: ${order.serviceType}\nপ্যাকেজ/রুট: ${order.detail}\nতারিখ: ${order.travelDate}\nযাত্রী: ${order.passengers} জন\nমোট টাকা: ${totalNum > 0 ? formatTaka(totalNum) : 'আলোচনা সাপেক্ষে'}\nপরিশোধিত/অগ্রিম: ৳${paidNum}\nপেমেন্ট: ${order.paymentMethod} (${order.trxId})\nম্যাপ লিংক: ${order.mapLink || 'দেওয়া হয়নি'}\nনোট: ${order.note}`;
       document.getElementById('invWaBtn').href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`;
       document.getElementById('invoiceModal').classList.remove('hidden');
     }
@@ -686,8 +817,10 @@
 
     function submitBooking(e) {
       e.preventDefault();
-      const s = getSettings();
       const payMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const totalAmount = calculateTotalAmount();
+      const paidAmount = parseInt(document.getElementById('paidAmount').value, 10) || 0;
+
       const order = {
         id: 'HTC-' + Date.now().toString().slice(-6),
         createdAt: new Date().toLocaleString('bn-BD'),
@@ -698,6 +831,8 @@
         detail: document.getElementById('serviceDetail').value,
         travelDate: document.getElementById('travelDate').value,
         passengers: document.getElementById('passengers').value,
+        totalAmount: totalAmount,
+        paidAmount: paidAmount,
         mapLink: document.getElementById('routeMapLink').value.trim(),
         note: document.getElementById('custNote').value.trim() || 'নাই',
         paymentMethod: payMethod,
@@ -710,7 +845,7 @@
       orders.unshift(order);
       localStorage.setItem('htc_orders', JSON.stringify(orders));
 
-      // Email submission via Hidden Form (more reliable for FormSubmit.co)
+      // Email submission via Hidden Form
       document.getElementById('ef_subject').value = `নতুন বুকিং: ${order.id} - ${order.serviceType}`;
       document.getElementById('ef_id').value = order.id;
       document.getElementById('ef_name').value = order.name;
@@ -719,6 +854,8 @@
       document.getElementById('ef_detail').value = order.detail;
       document.getElementById('ef_date').value = order.travelDate;
       document.getElementById('ef_passengers').value = order.passengers;
+      document.getElementById('ef_total').value = totalAmount > 0 ? formatTaka(totalAmount) : 'আলোচনা সাপেক্ষে';
+      document.getElementById('ef_paid').value = '৳' + paidAmount;
       document.getElementById('ef_payment').value = `${order.paymentMethod} (${order.paymentStatus})`;
       document.getElementById('ef_trx').value = order.trxId;
       document.getElementById('ef_map').value = order.mapLink || 'দেওয়া হয়নি';
@@ -745,7 +882,7 @@
           <div class="text-sm">
             <span class="bg-[#064e3b] text-[#d4af37] text-xs font-bold px-2.5 py-0.5 rounded">${o.id}</span>
             <strong class="ml-2">${o.name}</strong> — ${o.serviceType} (${o.detail})<br>
-            <span class="text-xs text-gray-600">স্ট্যাটাস: <strong class="text-[#064e3b]">${o.status}</strong> | পেমেন্ট: ${o.paymentMethod}</span>
+            <span class="text-xs text-gray-600">স্ট্যাটাস: <strong class="text-[#064e3b]">${o.status}</strong> | মোট: ${o.totalAmount > 0 ? formatTaka(o.totalAmount) : 'আলোচনা সাপেক্ষে'} | পরিশোধিত: ৳${o.paidAmount || 0}</span>
           </div>
           <button onclick='showInvoice(${JSON.stringify(o)})' class="bg-[#064e3b] text-[#d4af37] text-xs font-bold px-4 py-2 rounded-lg cursor-pointer whitespace-nowrap">
             <i class="fa-solid fa-file-invoice mr-1"></i> ইনভয়েস দেখুন
@@ -805,7 +942,7 @@
               <span class="text-xs text-gray-400">(${o.createdAt})</span>
             </div>
             <p><strong>মোবাইল:</strong> ${o.phone} | <strong>সার্ভিস:</strong> ${o.serviceType} (${o.detail})</p>
-            <p><strong>তারিখ:</strong> ${o.travelDate} | <strong>যাত্রী:</strong> ${o.passengers} জন</p>
+            <p><strong>তারিখ:</strong> ${o.travelDate} | <strong>যাত্রী:</strong> ${o.passengers} জন | <strong>মোট:</strong> ${o.totalAmount > 0 ? formatTaka(o.totalAmount) : 'আলোচনা সাপেক্ষে'} | <strong>পরিশোধিত:</strong> ৳${o.paidAmount || 0}</p>
             <p><strong>পেমেন্ট:</strong> ${o.paymentMethod || 'উল্লেখ নেই'} | <strong>TrxID:</strong> ${o.trxId || 'নাই'}</p>
             ${o.mapLink ? `<p><strong>ম্যাপ লিংক:</strong> <a href="${o.mapLink}" target="_blank" class="text-blue-600 underline">ওপেন করুন</a></p>` : ''}
             <p class="text-gray-600"><strong>নোট:</strong> ${o.note}</p>
@@ -834,7 +971,7 @@
     }
     function exportOrdersCSV() {
       const orders = getOrders();
-      const csv = [['Order ID', 'Name', 'Phone', 'Service', 'Detail', 'Date', 'Passengers', 'Payment', 'TrxID', 'MapLink', 'Status', 'Note'], ...orders.map(o => [o.id, o.name, o.phone, o.serviceType, o.detail, o.travelDate, o.passengers, o.paymentMethod, o.trxId, o.mapLink || '', o.status, o.note])].map(r => r.join(',')).join('\n');
+      const csv = [['Order ID', 'Name', 'Phone', 'Service', 'Detail', 'Date', 'Passengers', 'Total', 'Paid', 'Payment', 'TrxID', 'MapLink', 'Status', 'Note'], ...orders.map(o => [o.id, o.name, o.phone, o.serviceType, o.detail, o.travelDate, o.passengers, o.totalAmount || 0, o.paidAmount || 0, o.paymentMethod, o.trxId, o.mapLink || '', o.status, o.note])].map(r => r.join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = 'hakkani-orders.csv';
@@ -909,13 +1046,14 @@
     applySettingsToUI();
     renderHero();
     renderHajjImg();
-    renderHeliImg();
+    initHeli3DCarousel();
     renderPackages();
     renderHeliRoutes();
     updateRouteOptions();
+    window.addEventListener('resize', initHeli3DCarousel);
     setInterval(() => moveHeroSlide(1), 5000);
     setInterval(() => moveHajjImgSlide(1), 6000);
-    setInterval(() => moveHeliImgSlide(1), 6500);
+    setInterval(() => { if (!pauseHeliRotate) rotateHeliCarousel(1); }, 3200);
   </script>
 </body>
 </html>

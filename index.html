@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হাক্কানী ট্রাভেল্স সেন্টার | হজ্জ, ওমরাহ ও হেলিকপ্টার সার্ভিস</title>
+    
+    <!-- Google Fonts: Hind Siliguri for clean Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#fdfbf7',
+                        emerald: {
+                            950: '#022c22',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                        },
+                        gold: {
+                            400: '#e5c158',
+                            500: '#d4af37',
+                            600: '#b89428',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Hide scrollbar for horizontal card slider */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Carousel fade transition */
+        .carousel-slide {
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        /* Pulse animation for floating WhatsApp button */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #25D366;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased selection:bg-emerald-900 selection:text-gold-400">
+
+    <!-- ==================== 1. STICKY NAVIGATION HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-gold-500/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo & Title -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950 shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-kaaba text-lg md:text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-base sm:text-lg md:text-xl leading-tight tracking-wide">হাক্কানী ট্রাভেল্স সেন্টার</h1>
+                        <p class="text-gold-400 text-[11px] sm:text-xs font-medium">হজ্জ, ওমরাহ ও হেলিকপ্টার সার্ভিস</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-emerald-100">
+                    <a href="#home" class="hover:text-gold-400 transition">হোম</a>
+                    <a href="#hajj-umrah" class="hover:text-gold-400 transition">হজ্জ ও ওমরাহ</a>
+                    <a href="#helicopter" class="hover:text-gold-400 transition">হেলিকপ্টার সার্ভিস</a>
+                    <a href="#booking" class="hover:text-gold-400 transition">অনলাইন বুকিং</a>
+                    <a href="#contact" class="hover:text-gold-400 transition">যোগাযোগ</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openAdminAuthModal()" class="bg-emerald-900 hover:bg-emerald-800 border border-gold-500/40 text-gold-400 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden sm:inline">অ্যাডমিন প্যানেল</span>
+                        <span class="sm:hidden">অ্যাডমিন</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" aria-label="মেনু" class="lg:hidden text-white p-2 rounded-lg hover:bg-emerald-900 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-emerald-950 border-t border-gold-500/20 px-4 py-3 space-y-2 text-sm text-emerald-100">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-400 border-b border-emerald-900">হোম</a>
+            <a href="#hajj-umrah" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-400 border-b border-emerald-900">হজ্জ ও ওমরাহ</a>
+            <a href="#helicopter" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-400 border-b border-emerald-900">হেলিকপ্টার সার্ভিস</a>
+            <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-400 border-b border-emerald-900">অনলাইন বুকিং</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-400">যোগাযোগ</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO IMAGE SLIDER ==================== -->
+    <section id="home" class="relative w-full h-[380px] sm:h-[460px] md:h-[540px] bg-emerald-950 overflow-hidden">
+        <div id="heroCarouselSlides" class="relative w-full h-full">
+            <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Left / Right Arrows -->
+        <button onclick="prevHeroSlide()" aria-label="পূর্ববর্তী স্লাইড" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-950/70 hover:bg-gold-500 text-white hover:text-emerald-950 flex items-center justify-center shadow-lg transition backdrop-blur-sm z-20">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextHeroSlide()" aria-label="পরবর্তী স্লাইড" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-950/70 hover:bg-gold-500 text-white hover:text-emerald-950 flex items-center justify-center shadow-lg transition backdrop-blur-sm z-20">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Dot Indicators -->
+        <div id="heroCarouselDots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"></div>
+    </section>
+
+    <!-- Quick Trust Bar -->
+    <div class="bg-emerald-900 text-white border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-xs sm:text-sm">
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-halved text-gold-400 text-lg"></i>
+                <span>বিশ্বস্ত ও নিরাপদ সেবা</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-kaaba text-gold-400 text-lg"></i>
+                <span>অভিজ্ঞ মুয়াল্লিম গাইড</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-helicopter text-gold-400 text-lg"></i>
+                <span>২৪/৭ হেলিকপ্টার চার্টার</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-headset text-gold-400 text-lg"></i>
+                <span>তাৎক্ষণিক বুকিং এলার্ট</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. HAJJ & UMRAH PACKAGES SLIDER ==================== -->
+    <section id="hajj-umrah" class="py-14 md:py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-gold-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">পবিত্র সফর</span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-900 mt-1">হজ্জ ও ওমরাহ প্যাকেজসমূহ</h2>
+                    <div class="w-20 h-1 bg-gold-500 rounded-full mt-2"></div>
+                </div>
+                <!-- Horizontal Slider Prev / Next Buttons -->
+                <div class="flex items-center gap-2">
+                    <button onclick="scrollPackages(-370)" aria-label="বামে স্ক্রোল করুন" class="w-10 h-10 rounded-full bg-white hover:bg-emerald-900 text-emerald-900 hover:text-gold-400 border border-slate-200 shadow-sm flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <button onclick="scrollPackages(370)" aria-label="ডানে স্ক্রোল করুন" class="w-10 h-10 rounded-full bg-white hover:bg-emerald-900 text-emerald-900 hover:text-gold-400 border border-slate-200 shadow-sm flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Card Slider Container -->
+            <div id="hajjPackagesContainer" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+                <!-- Dynamically populated from localStorage -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. HELICOPTER CHARTER SERVICE SECTION ==================== -->
+    <section id="helicopter" class="py-14 md:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-gold-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">দ্রুত ও নিরাপদ আকাশপথ</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-900 mt-1 mb-3">হেলিকপ্টার চার্টার সার্ভিস ও রুটসমূহ</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto rounded-full mb-3"></div>
+                <p class="text-slate-600 text-sm md:text-base">বিয়ে, কর্পোরেট ইভেন্ট, জরুরি মেডিকেল অথবা ভ্রমণের জন্য দেশের যেকোনো প্রান্তে হেলিকপ্টার চার্টার সেবা।</p>
+            </div>
+
+            <!-- Dedicated Helicopter Image Slider -->
+            <div class="relative w-full h-64 sm:h-80 md:h-[400px] rounded-3xl overflow-hidden shadow-xl border border-slate-200 mb-12">
+                <div id="heliCarouselSlides" class="relative w-full h-full">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+                <button onclick="prevHeliSlide()" aria-label="পূর্ববর্তী ছবি" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-950/75 hover:bg-gold-500 text-white hover:text-emerald-950 flex items-center justify-center shadow-lg transition backdrop-blur-sm z-20">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="nextHeliSlide()" aria-label="পরবর্তী ছবি" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-950/75 hover:bg-gold-500 text-white hover:text-emerald-950 flex items-center justify-center shadow-lg transition backdrop-blur-sm z-20">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div id="heliCarouselDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"></div>
+            </div>
+
+            <!-- Route List Grid (STRICTLY NO PRICES) -->
+            <div id="helicopterRoutesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated from localStorage -->
+            </div>
+
+            <!-- Informational Banner -->
+            <div class="mt-8 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-emerald-900">
+                <i class="fa-solid fa-circle-info text-gold-600 text-xl mt-0.5 shrink-0"></i>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                    <strong>বিশেষ দ্রষ্টব্য:</strong> হেলিকপ্টারের ভাড়া তারিখ, ওয়েটিং টাইম, দূরত্ব ও ল্যান্ডিং স্থানের ওপর নির্ভর করে নির্ধারণ করা হয়। আপনার পছন্দের রুট নির্বাচন করে বুকিং অনুরোধ পাঠালে আমাদের প্রতিনিধি আপনাকে তাৎক্ষণিকভাবে চূড়ান্ত ভাড়া ও সময় জানিয়ে দেবেন।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. AUTOMATED ONLINE BOOKING FORM ==================== -->
+    <section id="booking" class="py-14 md:py-20 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">তাৎক্ষণিক নিশ্চিতকরণ</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-900 mt-1 mb-3">অনলাইন বুকিং ফর্ম</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto rounded-full mb-3"></div>
+                <p class="text-slate-600 text-sm md:text-base">নিচের ফর্মটি পূরণ করে সাবমিট করুন। আপনার বুকিংটি স্বয়ংক্রিয়ভাবে আমাদের ইমেইল ও হোয়াটসঅ্যাপে পৌঁছে যাবে।</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 md:p-10 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">পূর্ণ নাম <span class="text-red-500">*</span></label>
+                        <input type="text" id="custName" required placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">মোবাইল নম্বর <span class="text-red-500">*</span></label>
+                        <input type="tel" id="custPhone" required placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">ইমেইল (ঐচ্ছিক)</label>
+                        <input type="email" id="custEmail" placeholder="example@mail.com" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">সার্ভিসের ধরন <span class="text-red-500">*</span></label>
+                        <select id="serviceType" onchange="updatePackageDropdown()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                            <option value="ওমরাহ প্যাকেজ">ওমরাহ প্যাকেজ</option>
+                            <option value="হজ্জ প্যাকেজ">হজ্জ প্যাকেজ</option>
+                            <option value="হেলিকপ্টার ভাড়া">হেলিকপ্টার ভাড়া</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-emerald-900 mb-1.5">প্যাকেজ বা রুট সিলেক্ট করুন <span class="text-red-500">*</span></label>
+                    <select id="selectedPackage" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                        <!-- Dynamically populated -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">ভ্রমণের সম্ভাব্য তারিখ <span class="text-red-500">*</span></label>
+                        <input type="date" id="travelDate" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-1.5">যাত্রী সংখ্যা <span class="text-red-500">*</span></label>
+                        <input type="number" id="passengerCount" min="1" value="1" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-emerald-900 mb-1.5">বিশেষ নোট / ঠিকানা</label>
+                    <textarea id="custNotes" rows="3" placeholder="আপনার ঠিকানা বা কোনো বিশেষ অনুরোধ থাকলে লিখুন..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-emerald-900 hover:bg-emerald-800 text-gold-400 font-bold text-base py-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    বুকিং নিশ্চিত করুন (ইমেইল ও হোয়াটসঅ্যাপ এলার্ট)
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & FOOTER ==================== -->
+    <footer id="contact" class="bg-emerald-950 text-emerald-100 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950">
+                            <i class="fa-solid fa-kaaba text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg">হাক্কানী ট্রাভেল্স সেন্টার</h3>
+                            <p class="text-gold-400 text-xs">হজ্জ, ওমরাহ ও হেলিকপ্টার সার্ভিস</p>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-200/80 leading-relaxed">
+                        পবিত্র হজ্জ ও ওমরাহ পালন এবং দ্রুত ও নিরাপদ হেলিকপ্টার চার্টার সেবার জন্য আপনার বিশ্বস্ত প্রতিষ্ঠান।
+                    </p>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4 border-b border-emerald-800 pb-2">যোগাযোগের তথ্য</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                            <span id="footerAddress">কালির বাজার, মাদারীপুর সদর, মাদারীপুর</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <a id="footerPhoneLink" href="tel:01711651029" class="hover:text-gold-400 transition">01711651029</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-gold-400 text-base"></i>
+                            <a id="footerWhatsappLink" href="https://wa.me/8801711651029" target="_blank" class="hover:text-gold-400 transition">হোয়াটসঅ্যাপে মেসেজ করুন</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <a id="footerEmailLink" href="mailto:haqqanitravels@example.com" class="hover:text-gold-400 transition break-all">haqqanitravels@example.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4 border-b border-emerald-800 pb-2">দ্রুত লিংক</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold-400 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>হোম</a></li>
+                        <li><a href="#hajj-umrah" class="hover:text-gold-400 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>হজ্জ ও ওমরাহ প্যাকেজ</a></li>
+                        <li><a href="#helicopter" class="hover:text-gold-400 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>হেলিকপ্টার সার্ভিস</a></li>
+                        <li><a href="#booking" class="hover:text-gold-400 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>অনলাইন বুকিং</a></li>
+                        <li><button onclick="openAdminAuthModal()" class="hover:text-gold-400 transition"><i class="fa-solid fa-lock text-gold-500 mr-2"></i>অ্যাডমিন প্যানেল</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-emerald-800 text-center text-xs text-emerald-300/80">
+                © ২০২৬ <span class="text-gold-400 font-semibold">হাক্কানী ট্রাভেল্স সেন্টার</span> (কালির বাজার, মাদারীপুর সদর, মাদারীপুর)। সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floatingWaBtn" href="https://wa.me/8801711651029" target="_blank" aria-label="WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-30 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== 7. ADMIN PIN MODAL ==================== -->
+    <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-gold-600"></i> অ্যাডমিন লগইন
+                </h3>
+                <button onclick="closeAdminAuthModal()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">প্যাকেজ, হেলিকপ্টার রুট ও সেটিংস পরিবর্তন করতে নির্ধারিত পাসওয়ার্ড/পিন দিন।</p>
+            <input type="password" id="adminPinInput" maxlength="10" placeholder="পিন নম্বর লিখুন" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-center text-lg tracking-widest focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none mb-3">
+            <p id="pinErrorMsg" class="hidden text-xs text-red-600 mb-3 text-center">ভুল পিন নম্বর! আবার চেষ্টা করুন।</p>
+            <button onclick="verifyAdminPin()" class="w-full bg-emerald-900 hover:bg-emerald-800 text-gold-400 font-bold py-3 rounded-xl transition">
+                প্রবেশ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL MODAL ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-emerald-950 text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-sliders text-gold-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg">অ্যাডমিন কন্ট্রোল প্যানেল</h3>
+                        <p class="text-[11px] text-emerald-200">হাক্কানী ট্রাভেল্স সেন্টার — পরিবর্তনগুলো সাথে সাথে সেভ হয়</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminPanel()" class="bg-emerald-900 hover:bg-red-600 text-white w-9 h-9 rounded-lg flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-slate-100 px-4 pt-3 flex gap-2 overflow-x-auto border-b border-slate-200">
+                <button onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-white text-emerald-900 border border-b-0 border-slate-200">
+                    <i class="fa-solid fa-gear mr-1.5 text-gold-600"></i> সেটিংস
+                </button>
+                <button onclick="switchAdminTab('hajj')" id="tab-hajj" class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-slate-600 hover:bg-white/60">
+                    <i class="fa-solid fa-kaaba mr-1.5"></i> হজ্জ ও ওমরাহ প্যাকেজ
+                </button>
+                <button onclick="switchAdminTab('heli')" id="tab-heli" class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-slate-600 hover:bg-white/60">
+                    <i class="fa-solid fa-helicopter mr-1.5"></i> হেলিকপ্টার রুট
+                </button>
+                <button onclick="switchAdminTab('bookings')" id="tab-bookings" class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-slate-600 hover:bg-white/60">
+                    <i class="fa-solid fa-list-check mr-1.5"></i> বুকিং ইতিহাস (<span id="bookingCountBadge">0</span>)
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- TAB 1: SETTINGS -->
+                <div id="adminContent-settings" class="admin-content space-y-4">
+                    <h4 class="font-bold text-emerald-900">যোগাযোগ ও এলার্ট সেটিংস</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">প্রদর্শিত ফোন নম্বর</label>
+                            <input type="text" id="setDisplayPhone" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">হোয়াটসঅ্যাপ নম্বর (880 ফরম্যাটে)</label>
+                            <input type="text" id="setWhatsappNumber" placeholder="8801711651029" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">নোটিফিকেশন ইমেইল (FormSubmit.co এলার্ট যাবে)</label>
+                            <input type="email" id="setEmail" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ঠিকানা</label>
+                            <input type="text" id="setAddress" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <button onclick="saveAdminSettings()" class="bg-emerald-900 hover:bg-emerald-800 text-gold-400 font-bold text-sm px-6 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> সেটিংস সেভ করুন
+                    </button>
+                </div>
+
+                <!-- TAB 2: HAJJ & UMRAH PACKAGES -->
+                <div id="adminContent-hajj" class="admin-content hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-emerald-900">হজ্জ ও ওমরাহ প্যাকেজ পরিচালনা</h4>
+                        <button onclick="addNewHajjPackage()" class="bg-emerald-900 hover:bg-emerald-800 text-gold-400 text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> নতুন প্যাকেজ যোগ করুন
+                        </button>
+                    </div>
+                    <div id="adminHajjList" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB 3: HELICOPTER ROUTES -->
+                <div id="adminContent-heli" class="admin-content hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-emerald-900">হেলিকপ্টার রুট তালিকা (মূল্য ছাড়া)</h4>
+                        <button onclick="addNewHeliRoute()" class="bg-emerald-900 hover:bg-emerald-800 text-gold-400 text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> নতুন রুট যোগ করুন
+                        </button>
+                    </div>
+                    <div id="adminHeliList" class="space-y-3"></div>
+                </div>
+
+                <!-- TAB 4: BOOKINGS HISTORY -->
+                <div id="adminContent-bookings" class="admin-content hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-emerald-900">গ্রাহকদের বুকিং তালিকা</h4>
+                        <div class="flex gap-2">
+                            <button onclick="printBookings()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold px-3 py-2 rounded-lg">
+                                <i class="fa-solid fa-print mr-1"></i> প্রিন্ট
+                            </button>
+                            <button onclick="clearAllBookings()" class="bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold px-3 py-2 rounded-lg">
+                                <i class="fa-solid fa-trash mr-1"></i> সব মুছুন
+                            </button>
+                        </div>
+                    </div>
+                    <div id="adminBookingsList" class="overflow-x-auto border border-slate-200 rounded-xl"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-gold-500/40">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-emerald-900 mb-2">বুকিং অনুরোধ সফল হয়েছে!</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                আপনার বুকিং তথ্য সংরক্ষিত হয়েছে এবং ইমেইলে পাঠানো হয়েছে। এছাড়াও আমাদের <strong>WhatsApp</strong> চ্যাটে স্বয়ংক্রিয়ভাবে মেসেজটি তৈরি করে দেওয়া হয়েছে।
+            </p>
+            <button onclick="closeConfirmModal()" class="w-full bg-emerald-900 hover:bg-emerald-800 text-gold-400 font-bold py-3 rounded-xl transition">
+                ঠিক আছে
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-950 text-gold-400 px-5 py-3 rounded-xl shadow-2xl border border-gold-500/40 text-sm font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMsg">সফলভাবে সম্পন্ন হয়েছে</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const CONFIG_KEY = 'haqqani_travels_config_final_v1';
+        const ORDERS_KEY = 'haqqani_travels_orders_final_v1';
+        const ADMIN_PIN = '529587';
+
+        // Hero Slider Data
+        const HERO_SLIDES = [
+            {
+                img: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1600&q=80',
+                badge: 'পবিত্র হজ্জ ও ওমরাহ কাফেলা',
+                title: 'পবিত্র কাবা শরীফের সান্নিধ্যে প্রশান্তিময় সফর',
+                subtitle: 'অভিজ্ঞ মুয়াল্লিমের তত্ত্বাবধানে নিরাপদ ও বিশ্বস্ত হজ্জ ও ওমরাহ প্যাকেজ।'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1600&q=80',
+                badge: 'মসজিদে নববী, মদিনা মুনাওয়ারা',
+                title: 'নিরাপদ ও আরামদায়ক জিয়ারত ও আবাসন',
+                subtitle: 'হারাম শরীফের সন্নিকটে উন্নতমানের হোটেল ও দেশীয় খাবারের সুব্যবস্থা।'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1600&q=80',
+                badge: 'ভিআইপি হেলিকপ্টার চার্টার সার্ভিস',
+                title: 'জরুরি ও বিলাসবহুল আকাশপথে ভ্রমণ',
+                subtitle: 'ঢাকা থেকে মাদারীপুরসহ দেশের যেকোনো প্রান্তে ২৪/৭ হেলিকপ্টার সেবা।'
+            }
+        ];
+
+        // Helicopter Dedicated Slider Data
+        const HELI_SLIDES = [
+            {
+                img: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1400&q=80',
+                title: 'লাক্সারি হেলিকপ্টার চার্টার',
+                subtitle: 'ব্যবসায়িক সফর, বিয়ে ও পারিবারিক ভ্রমণের জন্য আধুনিক হেলিকপ্টার।'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1400&q=80',
+                title: 'দ্রুত ও নিরাপদ যাতায়াত',
+                subtitle: 'যানজটমুক্ত আকাশপথে মাত্র কিছু মিনিটে পৌঁছে যান আপনার গন্তব্যে।'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1400&q=80',
+                title: 'জরুরি এয়ার অ্যাম্বুলেন্স সেবা',
+                subtitle: 'যেকোনো জরুরি পরিস্থিতিতে দেশের যেকোনো প্রান্ত থেকে ঢাকা।'
+            }
+        ];
+
+        // Default Configuration
+        const DEFAULT_CONFIG = {
+            settings: {
+                displayPhone: '01711651029',
+                whatsappNumber: '8801711651029',
+                email: 'haqqanitravels@example.com',
+                address: 'কালির বাজার, মাদারীপুর সদর, মাদারীপুর'
+            },
+            hajjPackages: [
+                {
+                    id: 'umrah-special',
+                    type: 'ওমরাহ প্যাকেজ',
+                    title: 'স্পেশাল ওমরাহ প্যাকেজ (১৪ দিন)',
+                    duration: '১৪ দিন / ১৩ রাত',
+                    price: '১,৩৫,০০০ ৳',
+                    image: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80',
+                    features: [
+                        'রিটার্ন এয়ার টিকেট ও ওমরাহ ভিসা',
+                        'মক্কা ও মদিনায় ৩-স্টার মানের হোটেল',
+                        'সকল ঐতিহাসিক স্থান জিয়ারত',
+                        'অভিজ্ঞ মুয়াল্লিমের সার্বক্ষণিক গাইড'
+                    ]
+                },
+                {
+                    id: 'umrah-vip',
+                    type: 'ওমরাহ প্যাকেজ',
+                    title: 'ভিআইপি ওমরাহ প্যাকেজ (১০ দিন)',
+                    duration: '১০ দিন / ৯ রাত',
+                    price: '১,৮৫,০০০ ৳',
+                    image: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=800&q=80',
+                    features: [
+                        'সরাসরি ফ্লাইট (ঢাকা-জেদ্দা-ঢাকা)',
+                        'হারাম শরীফের কাছে ৫-স্টার হোটেল',
+                        '৩ বেলা উন্নত দেশীয় খাবার',
+                        'ভিআইপি এসি ট্রান্সপোর্ট সুবিধা'
+                    ]
+                },
+                {
+                    id: 'hajj-general',
+                    type: 'হজ্জ প্যাকেজ',
+                    title: 'সাধারণ হজ্জ প্যাকেজ ২০২৬/২০২৭',
+                    duration: '৩০-৪০ দিন (নির্ধারিত শিডিউল)',
+                    price: 'আলোচনা সাপেক্ষে',
+                    image: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=80',
+                    features: [
+                        'সরকারি নীতিমালা অনুযায়ী সম্পূর্ণ নিবন্ধন',
+                        'মিনা, আরাফা ও মুজদালিফায় সুব্যবস্থা',
+                        'দেশীয় খাবার ও হোটেল আবাসন',
+                        'অভিজ্ঞ আলেমের তত্ত্বাবধানে হজ্জ প্রশিক্ষণ'
+                    ]
+                },
+                {
+                    id: 'hajj-vip',
+                    type: 'হজ্জ প্যাকেজ',
+                    title: 'ভিআইপি হজ্জ প্যাকেজ',
+                    duration: '১৫-২০ দিন (শর্ট প্যাকেজ)',
+                    price: 'আলোচনা সাপেক্ষে',
+                    image: 'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=800&q=80',
+                    features: [
+                        '৫-স্টার মানের হোটেল (কাবা শরীফের কাছে)',
+                        'প্রিমিয়াম এসি তাঁবু ও ভিআইপি ট্রান্সপোর্ট',
+                        'বুফে দেশীয় ও আন্তর্জাতিক খাবার',
+                        'সর্বোচ্চ ব্যক্তিগত সেবা ও গাইড'
+                    ]
+                }
+            ],
+            helicopterRoutes: [
+                { id: 'r1', route: 'ঢাকা ⇄ মাদারীপুর', desc: 'ওয়ান ওয়ে / রাউন্ড ট্রিপ (৫-৬ জন যাত্রী)' },
+                { id: 'r2', route: 'ঢাকা ⇄ বরিশাল', desc: 'ওয়ান ওয়ে / রাউন্ড ট্রিপ (৫-৬ জন যাত্রী)' },
+                { id: 'r3', route: 'ঢাকা ⇄ কক্সবাজার', desc: 'বিলাসবহুল ভ্রমণ ও কর্পোরেট ফ্লাইট' },
+                { id: 'r4', route: 'ঢাকা ⇄ সিলেট', desc: 'দ্রুত ও আরামদায়ক আকাশপথ' },
+                { id: 'r5', route: 'ঢাকা ⇄ চট্টগ্রাম', desc: 'ব্যবসায়িক ও জরুরি ফ্লাইট' },
+                { id: 'r6', route: 'ঢাকা ⇄ কুয়াকাটা', desc: 'পর্যটন ও পারিবারিক চার্টার' },
+                { id: 'r7', route: 'ঢাকা ⇄ খুলনা / সুন্দরবন', desc: 'জরুরি ও ভিআইপি যাতায়াত' }
+            ]
+        };
+
+        let appConfig = loadConfig();
+        let heroIdx = 0;
+        let heliIdx = 0;
+
+        // ==================== STORAGE HELPERS ====================
+        function loadConfig() {
+            try {
+                const saved = localStorage.getItem(CONFIG_KEY);
+                return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            }
+        }
+
+        function saveConfig() {
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+            renderAll();
+        }
+
+        function loadOrders() {
+            try {
+                const saved = localStorage.getItem(ORDERS_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOrders(orders) {
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+            updateBookingBadge();
+        }
+
+        // ==================== CAROUSELS ====================
+        function renderHeroCarousel() {
+            const slidesEl = document.getElementById('heroCarouselSlides');
+            const dotsEl = document.getElementById('heroCarouselDots');
+            slidesEl.innerHTML = HERO_SLIDES.map((s, i) => `
+                <div class="carousel-slide absolute inset-0 ${i === heroIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
+                    <img src="${s.img}" alt="${s.title}" onerror="this.src='https://placehold.co/1600x600/064e3b/d4af37?text=Haqqani+Travels'" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/45 to-emerald-950/20 flex items-center">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10 w-full text-white">
+                            <span class="inline-block bg-gold-500 text-emerald-950 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mb-3 shadow">${s.badge}</span>
+                            <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold max-w-2xl leading-tight mb-3">${s.title}</h2>
+                            <p class="text-sm sm:text-lg text-emerald-100 max-w-xl mb-6">${s.subtitle}</p>
+                            <a href="#booking" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-6 py-3 rounded-xl shadow-lg transition">
+                                <i class="fa-solid fa-calendar-check"></i> এখনই বুকিং করুন
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            dotsEl.innerHTML = HERO_SLIDES.map((_, i) => `
+                <button onclick="goHeroSlide(${i})" class="h-2.5 rounded-full transition-all ${i === heroIdx ? 'w-8 bg-gold-400' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>
+            `).join('');
+        }
+
+        function nextHeroSlide() { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; renderHeroCarousel(); }
+        function prevHeroSlide() { heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHeroCarousel(); }
+        function goHeroSlide(i) { heroIdx = i; renderHeroCarousel(); }
+
+        function renderHeliCarousel() {
+            const slidesEl = document.getElementById('heliCarouselSlides');
+            const dotsEl = document.getElementById('heliCarouselDots');
+            slidesEl.innerHTML = HELI_SLIDES.map((s, i) => `
+                <div class="carousel-slide absolute inset-0 ${i === heliIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
+                    <img src="${s.img}" alt="${s.title}" onerror="this.src='https://placehold.co/1200x500/022c22/d4af37?text=Helicopter+Service'" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-emerald-950/25 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+                        <h3 class="text-xl sm:text-3xl font-bold mb-1">${s.title}</h3>
+                        <p class="text-xs sm:text-base text-emerald-100 max-w-xl">${s.subtitle}</p>
+                    </div>
+                </div>
+            `).join('');
+            dotsEl.innerHTML = HELI_SLIDES.map((_, i) => `
+                <button onclick="goHeliSlide(${i})" class="h-2.5 rounded-full transition-all ${i === heliIdx ? 'w-8 bg-gold-400' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>
+            `).join('');
+        }
+
+        function nextHeliSlide() { heliIdx = (heliIdx + 1) % HELI_SLIDES.length; renderHeliCarousel(); }
+        function prevHeliSlide() { heliIdx = (heliIdx - 1 + HELI_SLIDES.length) % HELI_SLIDES.length; renderHeliCarousel(); }
+        function goHeliSlide(i) { heliIdx = i; renderHeliCarousel(); }
+
+        function scrollPackages(offset) {
+            document.getElementById('hajjPackagesContainer').scrollBy({ left: offset, behavior: 'smooth' });
+        }
+
+        // ==================== RENDER UI ====================
+        function renderAll() {
+            // Settings
+            const s = appConfig.settings;
+            document.getElementById('footerAddress').textContent = s.address;
+            document.getElementById('footerPhoneLink').textContent = s.displayPhone;
+            document.getElementById('footerPhoneLink').href = 'tel:' + s.displayPhone.replace(/[^0-9+]/g, '');
+            document.getElementById('footerWhatsappLink').href = 'https://wa.me/' + s.whatsappNumber;
+            document.getElementById('floatingWaBtn').href = 'https://wa.me/' + s.whatsappNumber;
+            document.getElementById('footerEmailLink').textContent = s.email;
+            document.getElementById('footerEmailLink').href = 'mailto:' + s.email;
+
+            // Hajj & Umrah Packages Slider
+            const pkgContainer = document.getElementById('hajjPackagesContainer');
+            pkgContainer.innerHTML = appConfig.hajjPackages.map(pkg => `
+                <div class="w-[85vw] sm:w-[340px] lg:w-[360px] shrink-0 snap-start bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200 overflow-hidden flex flex-col transition hover:-translate-y-1">
+                    <div class="relative h-44 bg-emerald-900">
+                        <img src="${pkg.image || 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80'}" alt="${pkg.title}" onerror="this.src='https://placehold.co/600x400/064e3b/d4af37?text=Hajj+%26+Umrah'" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-gold-500 text-emerald-950 text-[11px] font-bold px-3 py-1 rounded-full">${pkg.type}</span>
+                        <h3 class="absolute bottom-3 left-4 right-4 text-white font-bold text-lg leading-snug">${pkg.title}</h3>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                            <div>
+                                <span class="text-[11px] text-slate-500 block">প্যাকেজ মূল্য</span>
+                                <span class="text-xl font-bold text-emerald-900">${pkg.price}</span>
+                            </div>
+                            <span class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-lg">
+                                <i class="fa-regular fa-clock text-gold-600 mr-1"></i>${pkg.duration}
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-5 flex-1">
+                            ${(pkg.features || []).map(f => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-gold-500 mt-1 text-xs shrink-0"></i>
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <button onclick="selectForBooking('${pkg.type}', '${pkg.title}')" class="w-full bg-emerald-900 hover:bg-gold-500 hover:text-emerald-950 text-gold-400 font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> বুকিং করুন
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Helicopter Routes Grid (STRICTLY NO PRICES)
+            const heliContainer = document.getElementById('helicopterRoutesContainer');
+            heliContainer.innerHTML = appConfig.helicopterRoutes.map(r => `
+                <div class="bg-cream hover:bg-white rounded-2xl p-6 border border-slate-200 hover:border-gold-500/60 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-helicopter"></i>
+                            </span>
+                            <h3 class="text-lg font-bold text-emerald-900">${r.route}</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600">${r.desc || 'দ্রুত ও নিরাপদ হেলিকপ্টার চার্টার সেবা'}</p>
+                    </div>
+                    <button onclick="selectForBooking('হেলিকপ্টার ভাড়া', '${r.route}')" class="w-full bg-emerald-900 hover:bg-gold-500 hover:text-emerald-950 text-gold-400 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> ভাড়া জানতে ও বুকিং করতে কল/মেসেজ করুন
+                    </button>
+                </div>
+            `).join('');
+
+            updatePackageDropdown();
+            updateBookingBadge();
+        }
+
+        function updatePackageDropdown() {
+            const type = document.getElementById('serviceType').value;
+            const selectEl = document.getElementById('selectedPackage');
+            let items = [];
+            if (type === 'হেলিকপ্টার ভাড়া') {
+                items = appConfig.helicopterRoutes.map(r => r.route);
+            } else {
+                items = appConfig.hajjPackages.filter(p => p.type === type).map(p => p.title);
+            }
+            if (!items.length) {
+                items = ['কাস্টম প্যাকেজ / আলোচনা সাপেক্ষে'];
+            }
+            selectEl.innerHTML = items.map(item => `<option value="${item}">${item}</option>`).join('');
+        }
+
+        function selectForBooking(type, itemName) {
+            document.getElementById('serviceType').value = type;
+            updatePackageDropdown();
+            document.getElementById('selectedPackage').value = itemName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast('সিলেক্ট হয়েছে: ' + itemName);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // ==================== BOOKING SUBMISSION ====================
+        async function handleBookingSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const origText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> প্রসেস হচ্ছে...';
+
+            const booking = {
+                id: 'BK-' + Date.now().toString().slice(-6),
+                timestamp: new Date().toLocaleString('bn-BD'),
+                name: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                email: document.getElementById('custEmail').value.trim() || 'উল্লেখ নেই',
+                serviceType: document.getElementById('serviceType').value,
+                selectedPackage: document.getElementById('selectedPackage').value,
+                travelDate: document.getElementById('travelDate').value,
+                passengers: document.getElementById('passengerCount').value,
+                notes: document.getElementById('custNotes').value.trim() || 'নেই'
+            };
+
+            // 1. Save to localStorage
+            const orders = loadOrders();
+            orders.unshift(booking);
+            saveOrders(orders);
+
+            // 2. Send Email via FormSubmit.co AJAX
+            const adminEmail = appConfig.settings.email;
+            if (adminEmail) {
+                try {
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `নতুন বুকিং: ${booking.serviceType} - ${booking.name}`,
+                            বুকিং_আইডি: booking.id,
+                            নাম: booking.name,
+                            মোবাইল: booking.phone,
+                            ইমেইল: booking.email,
+                            সার্ভিস: booking.serviceType,
+                            প্যাকেজ_বা_রুট: booking.selectedPackage,
+                            তারিখ: booking.travelDate,
+                            যাত্রী_সংখ্যা: booking.passengers,
+                            নোট_ঠিকানা: booking.notes
+                        })
+                    }).catch(() => {});
+                } catch (err) {}
+            }
+
+            // 3. Open WhatsApp with formatted Bengali message
+            const waText = 
+`*আসসালামু আলাইকুম, হাক্কানী ট্রাভেল্স সেন্টার*
+নতুন বুকিং অনুরোধ (${booking.id}):
+------------------------
+*নাম:* ${booking.name}
+*মোবাইল:* ${booking.phone}
+*সার্ভিস:* ${booking.serviceType}
+*প্যাকেজ/রুট:* ${booking.selectedPackage}
+*সম্ভাব্য তারিখ:* ${booking.travelDate}
+*যাত্রী সংখ্যা:* ${booking.passengers} জন
+*ঠিকানা/নোট:* ${booking.notes}`;
+
+            const waUrl = `https://wa.me/${appConfig.settings.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+            window.open(waUrl, '_blank');
+
+            // Reset Form & Show Confirmation
+            document.getElementById('bookingForm').reset();
+            updatePackageDropdown();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origText;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        // ==================== ADMIN PANEL LOGIC ====================
+        function openAdminAuthModal() {
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('adminPinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+        }
+
+        function closeAdminAuthModal() {
+            document.getElementById('adminPinModal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById('adminPinInput').value.trim();
+            if (val === ADMIN_PIN) {
+                closeAdminAuthModal();
+                openAdminPanel();
+            } else {
+                document.getElementById('pinErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('setDisplayPhone').value = appConfig.settings.displayPhone;
+            document.getElementById('setWhatsappNumber').value = appConfig.settings.whatsappNumber;
+            document.getElementById('setEmail').value = appConfig.settings.email;
+            document.getElementById('setAddress').value = appConfig.settings.address;
+            renderAdminHajj();
+            renderAdminHeli();
+            renderAdminBookings();
+            switchAdminTab('settings');
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab').forEach(el => {
+                el.classList.remove('bg-white', 'text-emerald-900', 'border', 'border-b-0', 'border-slate-200', 'font-bold');
+                el.classList.add('text-slate-600');
+            });
+            document.getElementById('adminContent-' + tab).classList.remove('hidden');
+            const activeTab = document.getElementById('tab-' + tab);
+            activeTab.classList.add('bg-white', 'text-emerald-900', 'border', 'border-b-0', 'border-slate-200', 'font-bold');
+            activeTab.classList.remove('text-slate-600');
+        }
+
+        function saveAdminSettings() {
+            appConfig.settings = {
+                displayPhone: document.getElementById('setDisplayPhone').value.trim(),
+                whatsappNumber: document.getElementById('setWhatsappNumber').value.trim().replace(/[^0-9]/g, ''),
+                email: document.getElementById('setEmail').value.trim(),
+                address: document.getElementById('setAddress').value.trim()
+            };
+            saveConfig();
+            showToast('সেটিংস সফলভাবে সেভ হয়েছে');
+        }
+
+        // Admin Hajj & Umrah CRUD
+        function renderAdminHajj() {
+            const list = document.getElementById('adminHajjList');
+            list.innerHTML = appConfig.hajjPackages.map((p, i) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <select onchange="updateHajj(${i}, 'type', this.value)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white">
+                            <option value="ওমরাহ প্যাকেজ" ${p.type === 'ওমরাহ প্যাকেজ' ? 'selected' : ''}>ওমরাহ প্যাকেজ</option>
+                            <option value="হজ্জ প্যাকেজ" ${p.type === 'হজ্জ প্যাকেজ' ? 'selected' : ''}>হজ্জ প্যাকেজ</option>
+                        </select>
+                        <input type="text" value="${p.title}" onchange="updateHajj(${i}, 'title', this.value)" placeholder="প্যাকেজের নাম" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold lg:col-span-2">
+                        <input type="text" value="${p.price}" onchange="updateHajj(${i}, 'price', this.value)" placeholder="মূল্য (যেমন: ১,৩৫,০০০ ৳)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" value="${p.duration}" onchange="updateHajj(${i}, 'duration', this.value)" placeholder="সময়কাল (যেমন: ১৪ দিন)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                        <input type="text" value="${(p.features || []).join(', ')}" onchange="updateHajjFeatures(${i}, this.value)" placeholder="সুবিধাসমূহ (কমা দিয়ে লিখুন)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="deleteHajj(${i})" class="text-xs text-red-600 hover:bg-red-50 px-3 py-1 rounded-lg font-semibold">
+                            <i class="fa-solid fa-trash mr-1"></i> মুছে ফেলুন
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateHajj(i, field, val) {
+            appConfig.hajjPackages[i][field] = val;
+            saveConfig();
+            showToast('প্যাকেজ আপডেট হয়েছে');
+        }
+        function updateHajjFeatures(i, val) {
+            appConfig.hajjPackages[i].features = val.split(',').map(s => s.trim()).filter(Boolean);
+            saveConfig();
+            showToast('সুবিধাসমূহ আপডেট হয়েছে');
+        }
+        function addNewHajjPackage() {
+            appConfig.hajjPackages.push({
+                id: 'pkg-' + Date.now(),
+                type: 'ওমরাহ প্যাকেজ',
+                title: 'নতুন প্যাকেজ',
+                duration: '১৪ দিন',
+                price: 'আলোচনা সাপেক্ষে',
+                image: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80',
+                features: ['রিটার্ন এয়ার টিকেট', 'হোটেল আবাসন', 'ভিসা প্রসেসিং']
+            });
+            saveConfig();
+            renderAdminHajj();
+            showToast('নতুন প্যাকেজ যোগ হয়েছে');
+        }
+        function deleteHajj(i) {
+            appConfig.hajjPackages.splice(i, 1);
+            saveConfig();
+            renderAdminHajj();
+            showToast('প্যাকেজ মুছে ফেলা হয়েছে');
+        }
+
+        // Admin Helicopter CRUD (NO PRICES)
+        function renderAdminHeli() {
+            const list = document.getElementById('adminHeliList');
+            list.innerHTML = appConfig.helicopterRoutes.map((r, i) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-center">
+                    <input type="text" value="${r.route}" onchange="updateHeli(${i}, 'route', this.value)" placeholder="রুটের নাম" class="w-full sm:w-1/2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold">
+                    <input type="text" value="${r.desc || ''}" onchange="updateHeli(${i}, 'desc', this.value)" placeholder="ছোট বিবরণ" class="w-full sm:flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                    <button onclick="deleteHeli(${i})" class="text-xs text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg font-semibold shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+        function updateHeli(i, field, val) {
+            appConfig.helicopterRoutes[i][field] = val;
+            saveConfig();
+            showToast('রুট আপডেট হয়েছে');
+        }
+        function addNewHeliRoute() {
+            appConfig.helicopterRoutes.push({
+                id: 'r-' + Date.now(),
+                route: 'ঢাকা ⇄ নতুন গন্তব্য',
+                desc: 'ওয়ান ওয়ে / রাউন্ড ট্রিপ'
+            });
+            saveConfig();
+            renderAdminHeli();
+            showToast('নতুন রুট যোগ হয়েছে');
+        }
+        function deleteHeli(i) {
+            appConfig.helicopterRoutes.splice(i, 1);
+            saveConfig();
+            renderAdminHeli();
+            showToast('রুট মুছে ফেলা হয়েছে');
+        }
+
+        // Admin Bookings History
+        function updateBookingBadge() {
+            const count = loadOrders().length;
+            const el = document.getElementById('bookingCountBadge');
+            if (el) el.textContent = count;
+        }
+        function renderAdminBookings() {
+            const orders = loadOrders();
+            const container = document.getElementById('adminBookingsList');
+            if (!orders.length) {
+                container.innerHTML = `<p class="p-6 text-center text-sm text-slate-500">এখনো কোনো বুকিং জমা হয়নি।</p>`;
+                return;
+            }
+            container.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-emerald-900 text-gold-400">
+                        <tr>
+                            <th class="p-3">আইডি ও সময়</th>
+                            <th class="p-3">গ্রাহক</th>
+                            <th class="p-3">সার্ভিস ও রুট/প্যাকেজ</th>
+                            <th class="p-3">তারিখ ও যাত্রী</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        ${orders.map(o => `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3"><div class="font-bold text-emerald-900">${o.id}</div><div class="text-[11px] text-slate-500">${o.timestamp}</div></td>
+                                <td class="p-3"><div class="font-semibold">${o.name}</div><div class="text-xs text-slate-600">${o.phone}</div></td>
+                                <td class="p-3"><div class="font-semibold text-emerald-800">${o.serviceType}</div><div class="text-xs">${o.selectedPackage}</div></td>
+                                <td class="p-3"><div>${o.travelDate}</div><div class="text-xs text-slate-600">${o.passengers} জন</div></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        function clearAllBookings() {
+            saveOrders([]);
+            renderAdminBookings();
+            showToast('সব বুকিং ইতিহাস মুছে ফেলা হয়েছে');
+        }
+        function printBookings() {
+            const content = document.getElementById('adminBookingsList').innerHTML;
+            const win = window.open('', '', 'width=900,height=650');
+            win.document.write(`<html><head><title>বুকিং তালিকা - হাক্কানী ট্রাভেল্স সেন্টার</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>হাক্কানী ট্রাভেল্স সেন্টার - বুকিং তালিকা</h2>${content}</body></html>`);
+            win.document.close();
+            win.print();
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Initialize App
+        window.onload = function () {
+            renderAll();
+            renderHeroCarousel();
+            renderHeliCarousel();
+            setInterval(nextHeroSlide, 5000);
+            setInterval(nextHeliSlide, 5500);
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('travelDate').min = today;
+        };
+    </script>
+</body>
+</html>
